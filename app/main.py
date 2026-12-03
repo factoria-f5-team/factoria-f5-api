@@ -1,12 +1,15 @@
 from fastapi import FastAPI
+from app.routers import assets_router
 
 app = FastAPI(
-    title="Factoría F5 API",
-    description="API REST para la gestión de solicitudes y miembros del equipo.",
-    version="1.0.0"
+    title="Assets API",
+    description="API para gestionar assets (esquemas Pydantic, servicio y endpoints CRUD).",
+    version="1.0.0",
 )
 
+app.include_router(assets_router)
 
-@app.get("/")
-def inicio():
-    return {"message": "Factoría F5 API funcionando"}
+
+@app.get("/health", tags=["Health"])
+def health_check():
+    return {"status": "ok"}
