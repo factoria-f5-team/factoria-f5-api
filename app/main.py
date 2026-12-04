@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from app.routers import requests,assets   
+from app.routers import requests,assets, team_members   
 
 app = FastAPI(
     
@@ -9,6 +9,7 @@ app = FastAPI(
 )
 app.include_router(requests.router)
 app.include_router(assets.router)
+app.include_router(team_members.router)
 
 @app.get("/")
 def inicio():
