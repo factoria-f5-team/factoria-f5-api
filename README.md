@@ -428,11 +428,11 @@ El proyecto será desarrollado por un equipo de cinco integrantes.
 
 | Integrante | Rol / responsabilidad | GitHub |
 |---|---|---|
-| Integrante 1 | `PENDIENTE DE DEFINIR` | `PENDIENTE` |
-| Integrante 2 | `PENDIENTE DE DEFINIR` | `PENDIENTE` |
-| Integrante 3 | `PENDIENTE DE DEFINIR` | `PENDIENTE` |
-| Integrante 4 | `PENDIENTE DE DEFINIR` | `PENDIENTE` |
-| Integrante 5 | `PENDIENTE DE DEFINIR` | `PENDIENTE` |
+| Gabriel | Scrum Master | https://github.com/BrennanDzz |
+| Fabián | Frontend | https://github.com/fabiancrisanto08 |
+| Mario | Frontend | https://github.com/guycalledmario-glitch |
+| Julio | Backend | https://github.com/jcccs |
+| Alexander | Backend | https://github.com/alexanderandino377-creator |
 
 ## 🚧 Estado del proyecto
 
