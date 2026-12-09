@@ -40,7 +40,7 @@ def fetch_all_requests(conn) -> list[dict]:
     ).fetchall()
 
 
-def fetch_request_by_id(conn, request_id: UUID) -> dict | None:
+def fetch_request_by_id(conn, request_id: int) -> dict | None:
     return conn.execute(
         """
         SELECT id, title, type, briefing, due_date, requester_name,
@@ -53,7 +53,7 @@ def fetch_request_by_id(conn, request_id: UUID) -> dict | None:
     ).fetchone()
 
 
-def update_request_row(conn, request_id: UUID, fields: dict) -> dict | None:
+def update_request_row(conn, request_id: int, fields: dict) -> dict | None:
     assignments = [f"{col} = %s" for col in fields]
     values = list(fields.values()) + [request_id]
     return conn.execute(
@@ -69,7 +69,7 @@ def update_request_row(conn, request_id: UUID, fields: dict) -> dict | None:
     ).fetchone()
 
 
-def delete_request_row(conn, request_id: UUID) -> dict | None:
+def delete_request_row(conn, request_id: int) -> dict | None:
     return conn.execute(
         """
         DELETE FROM public.requests
