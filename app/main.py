@@ -1,9 +1,5 @@
 from fastapi import FastAPI
-<<<<<<< Updated upstream
-from app.routers import requests,assets, team_members   
-=======
-from app.routers import requests
->>>>>>> Stashed changes
+from app.routers import requests, assets, team_members
 
 app = FastAPI(
 
