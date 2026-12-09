@@ -1,19 +1,28 @@
 from datetime import date
 from uuid import UUID
 
-from fastapi import HTTPException, status
+from fastapi import HTTPException, UploadFile, status
 
 from app.database.connection import get_connection
 from app.repositories import request_repository
 from app.schemas.request import RequestCreate, RequestUpdate
+from app.services.cloudinary_service import delete_file, upload_file
 
 
-def create_request(payload: RequestCreate) -> dict:
+def create_request(payload: RequestCreate, file: UploadFile | None = None) -> dict:
     if payload.due_date < date.today():
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="due_date cannot be in the past",
         )
+
+    image_url: str | None = None
+    image_public_id: str | None = None
+
+    if file is not None and file.filename:
+        uploaded = upload_file(file, folder="factoria-f5/requests")
+        image_url = uploaded["url"]
+        image_public_id = uploaded["public_id"]
 
     data = {
         "title": payload.title.strip(),
@@ -22,14 +31,28 @@ def create_request(payload: RequestCreate) -> dict:
         "due_date": payload.due_date,
         "requester_name": payload.requester_name.strip(),
         "requester_email": payload.requester_email.strip().lower(),
-        "image_url": payload.image_url,
-        "image_public_id": payload.image_public_id,
+        "image_url": image_url,
+        "image_public_id": image_public_id,
         "status": "pending",
         "assignee_id": None,
     }
 
-    with get_connection() as conn:
-        return request_repository.insert_request(conn, data)
+    try:
+        with get_connection() as conn:
+            created = request_repository.insert_request(conn, data)
+    except Exception:
+        if image_public_id:
+            delete_file(image_public_id)
+        raise
+
+    if created is None and image_public_id:
+        delete_file(image_public_id)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Could not create request",
+        )
+
+    return created
 
 
 def get_all_requests() -> list[dict]:
@@ -91,4 +114,8 @@ def delete_request(request_id: UUID) -> dict:
 
     if deleted is None:
         raise HTTPException(status_code=404, detail="Request not found")
+
+    if deleted.get("image_public_id"):
+        delete_file(deleted["image_public_id"])
+
     return {"message": "Request deleted", "id": deleted["id"]}
