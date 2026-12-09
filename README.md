@@ -294,8 +294,8 @@ Los comandos concretos para iniciar cada aplicación deben documentarse en los R
 
 | Aplicación | Directorio | Comando de inicio |
 |---|---|---|
-| Backend | `factoria-f5-api` | `PENDIENTE DE DEFINIR` |
-| Frontend | `factoria-f5-frontend` | `PENDIENTE DE DEFINIR` |
+| Backend | `factoria-f5-api` | 
+| Frontend | `factoria-f5-frontend` | 
 
 URLs locales y puertos: **pendientes de definir**.
 
@@ -403,11 +403,11 @@ VITE_API_URL=
 
 | Recurso | Enlace |
 |---|---|
-| Repositorio backend | `PENDIENTE DE AÑADIR URL` |
-| Repositorio frontend | `PENDIENTE DE AÑADIR URL` |
-| API / documentación FastAPI | `PENDIENTE DE AÑADIR URL` |
-| Tablero de tareas del equipo | `PENDIENTE DE AÑADIR URL` |
-
+| Repositorio backend | https://github.com/factoria-f5-team/factoria-f5-api |
+| Repositorio frontend | https://github.com/factoria-f5-team/factoria-f5-fronted |
+| API / documentación FastAPI | https://supabase.com/dashboard/project/ecjrasxqcjonrmwnglvb/editor/17734?schema=public |
+| Tablero de tareas del equip backend | https://github.com/orgs/factoria-f5-team/projects/8 |
+| Tablero de tareas del equipo frontend | https://github.com/factoria-f5-team/factoria-f5-fronted
 Documentación oficial de las tecnologías:
 
 - [Python](https://docs.python.org/3/)
