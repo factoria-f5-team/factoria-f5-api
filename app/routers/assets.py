@@ -1,6 +1,6 @@
-from fastapi import APIRouter, status
+from fastapi import APIRouter, File, Form, UploadFile, status
 
-from app.schemas.asset import AssetCreate, AssetResponse, AssetUpdate
+from app.schemas.asset import AssetCategory, AssetResponse, AssetUpdate
 from app.services import asset_service
 
 router = APIRouter(prefix="/assets", tags=["assets"])
@@ -17,8 +17,12 @@ def retrieve_asset(asset_id: int):
 
 
 @router.post("", response_model=AssetResponse, status_code=status.HTTP_201_CREATED)
-def create_asset(payload: AssetCreate):
-    return asset_service.create_asset(payload)
+def create_asset(
+    title: str = Form(..., min_length=1, max_length=120),
+    category: AssetCategory = Form(...),
+    file: UploadFile = File(...),
+):
+    return asset_service.create_asset(title=title, category=category, file=file)
 
 
 @router.patch("/{asset_id}", response_model=AssetResponse)
