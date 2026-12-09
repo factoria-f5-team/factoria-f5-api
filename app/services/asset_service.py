@@ -1,8 +1,9 @@
-from fastapi import HTTPException, status
+from fastapi import HTTPException, UploadFile, status
 
 from app.database.connection import get_connection
 from app.repositories import asset_repository
-from app.schemas.asset import AssetCreate, AssetUpdate
+from app.schemas.asset import AssetCategory, AssetUpdate
+from app.services.cloudinary_service import delete_file, upload_file
 
 
 def get_all_assets() -> list[dict]:
@@ -21,11 +22,22 @@ def get_asset_by_id(asset_id: int) -> dict:
         return asset
 
 
-def create_asset(payload: AssetCreate) -> dict:
-    with get_connection() as conn:
-        created = asset_repository.create_asset(conn, payload.model_dump())
-        conn.commit()
-        return created
+def create_asset(title: str, category: AssetCategory, file: UploadFile) -> dict:
+    uploaded = upload_file(file, folder="factoria-f5/assets")
+    data = {
+        "title": title.strip(),
+        "category": category,
+        "file_url": uploaded["url"],
+        "public_id": uploaded["public_id"],
+    }
+    try:
+        with get_connection() as conn:
+            created = asset_repository.create_asset(conn, data)
+            conn.commit()
+            return created
+    except Exception:
+        delete_file(uploaded["public_id"])
+        raise
 
 
 def update_asset(asset_id: int, payload: AssetUpdate) -> dict:
@@ -44,10 +56,12 @@ def update_asset(asset_id: int, payload: AssetUpdate) -> dict:
 
 def delete_asset(asset_id: int) -> None:
     with get_connection() as conn:
-        deleted = asset_repository.delete_asset(conn, asset_id)
-        if not deleted:
+        existing = asset_repository.get_asset_by_id(conn, asset_id)
+        if not existing:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Asset not found",
             )
+        delete_file(existing.get("public_id"))
+        asset_repository.delete_asset(conn, asset_id)
         conn.commit()
