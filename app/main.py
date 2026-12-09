@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+  
+from app.config.cloudinary import configure_cloudinary
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import requests, assets, team_members
 
@@ -25,6 +27,7 @@ app.include_router(requests.router)
 app.include_router(assets.router)
 app.include_router(team_members.router)
 
+configure_cloudinary()
 
 @app.get("/")
 def inicio():
