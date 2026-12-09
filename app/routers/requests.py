@@ -14,7 +14,7 @@ def list_requests():
 
 
 @router.get("/{request_id}")
-def get_request(request_id: UUID):
+def get_request(request_id: int):
     return request_service.get_request_by_id(request_id)
 
 
@@ -24,10 +24,10 @@ def create_request(payload: RequestCreate):
 
 
 @router.patch("/{request_id}")
-def update_request(request_id: UUID, payload: RequestUpdate):
+def update_request(request_id: int, payload: RequestUpdate):
     return request_service.update_request(request_id, payload)
 
 
 @router.delete("/{request_id}")
-def delete_request(request_id: UUID):
+def delete_request(request_id: int):
     return request_service.delete_request(request_id)

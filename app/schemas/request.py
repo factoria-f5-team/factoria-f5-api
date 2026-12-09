@@ -1,6 +1,6 @@
 from datetime import date
 from typing import Literal
-from uuid import UUID
+
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -25,9 +25,11 @@ class RequestUpdate(BaseModel):
     type: str | None = Field(default=None, min_length=1, max_length=60)
     briefing: str | None = Field(default=None, min_length=1)
     due_date: date | None = None
-    requester_name: str | None = Field(default=None, min_length=1, max_length=120)
-    requester_email: str | None = Field(default=None, min_length=5, max_length=160)
+    requester_name: str | None = Field(
+        default=None, min_length=1, max_length=120)
+    requester_email: str | None = Field(
+        default=None, min_length=5, max_length=160)
     image_url: str | None = None
     image_public_id: str | None = None
     status: RequestStatus | None = None
-    assignee_id: UUID | None = None
+    assignee_id: int | None = None
