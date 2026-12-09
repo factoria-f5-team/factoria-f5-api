@@ -35,7 +35,7 @@ def create_asset(conn: Connection, data: dict) -> dict:
         data["title"],
         data["category"],
         data["file_url"],
-        data["public_id"],
+        data.get("public_id"),
     )
     with conn.cursor() as cur:
         cur.execute(query, params)
