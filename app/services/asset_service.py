@@ -1,6 +1,7 @@
-from fastapi import HTTPException, UploadFile, status
+from fastapi import UploadFile
 
 from app.database.connection import get_connection
+from app.exceptions import NotFoundError
 from app.repositories import asset_repository
 from app.schemas.asset import AssetCategory, AssetUpdate
 from app.services.cloudinary_service import delete_file, upload_file
@@ -15,10 +16,7 @@ def get_asset_by_id(asset_id: int) -> dict:
     with get_connection() as conn:
         asset = asset_repository.get_asset_by_id(conn, asset_id)
         if not asset:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Asset not found",
-            )
+            raise NotFoundError("Asset not found")
         return asset
 
 
@@ -45,10 +43,7 @@ def update_asset(asset_id: int, payload: AssetUpdate) -> dict:
     with get_connection() as conn:
         existing = asset_repository.get_asset_by_id(conn, asset_id)
         if not existing:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Asset not found",
-            )
+            raise NotFoundError("Asset not found")
         updated = asset_repository.update_asset(conn, asset_id, updates)
         conn.commit()
         return updated
@@ -58,10 +53,7 @@ def delete_asset(asset_id: int) -> None:
     with get_connection() as conn:
         existing = asset_repository.get_asset_by_id(conn, asset_id)
         if not existing:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Asset not found",
-            )
+            raise NotFoundError("Asset not found")
         delete_file(existing.get("public_id"))
         asset_repository.delete_asset(conn, asset_id)
         conn.commit()

@@ -1,14 +1,17 @@
 from fastapi import FastAPI
-  
-from app.config.cloudinary import configure_cloudinary
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import requests, assets, team_members
+
+from app.config.cloudinary import configure_cloudinary
+from app.exceptions import register_exception_handlers
+from app.routers import assets, requests, team_members
 
 app = FastAPI(
     title="Factoría F5 API",
     description="API REST para la gestión de solicitudes y miembros del equipo.",
     version="1.0.0",
 )
+
+register_exception_handlers(app)
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,6 +31,7 @@ app.include_router(assets.router)
 app.include_router(team_members.router)
 
 configure_cloudinary()
+
 
 @app.get("/")
 def inicio():
